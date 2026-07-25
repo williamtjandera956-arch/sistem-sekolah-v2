@@ -1,18 +1,69 @@
 <?php
 
-use App\Http\Controllers\StudentController;
-use App\Http\Controllers\StudentControllerphp;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\MajorController;
+use App\Http\Controllers\SchoolClass\IndexController as IndexController;
+use App\Http\Controllers\SchoolClass\CreateController as CreateController;
+use App\Http\Controllers\SchoolClass\StoreController as StoreController;
+use App\Http\Controllers\SchoolClass\ShowController as ShowController;
+use App\Http\Controllers\SchoolClass\EditController as EditController;
+use App\Http\Controllers\SchoolClass\UpdateController as UpdateController;
+use App\Http\Controllers\SchoolClass\DestroyController as DestroyController;
 
-Route::get('/', function () {
-    return view('welcome');
+
+Route::name('teachers')->prefix('teachers')->group(function () {
+    
+Route::get('/', [TeacherController::class, 'index'])->name('index');
+    
+    Route::get('/create', [TeacherController::class, 'create'])->name('create');
+    
+    Route::post('/', [TeacherController::class, 'store'])->name('store');
+    
+    Route::get('/{id}', [TeacherController::class, 'show'])->name('show');
+    
+    Route::get('/{id}/edit', [TeacherController::class, 'edit'])->name('edit');
+    
+    Route::put('/{id}', [TeacherController::class, 'update'])->name('update');
+    
+    Route::delete('/{id}', [TeacherController::class, 'destroy'])->name('destroy');
 });
 
-//managemen siswa
-Route::name('students.')->prefix('students')->group(function(){
-    Route::get('/', [StudentController::class])->name('index');
-
-    Route::get('/{id}', function($id) {
-        return "Menampilkan detail siswa dengan ID: {$id}";
-    })->name('show');
+Route::name('students')->prefix('students')->group(function () {
+    
+    Route::get('/', [StudentController::class, 'index'])->name('index');
+    
+    Route::get('/create', [StudentController::class, 'create'])->name('create');
+    
+    Route::post('/', [StudentController::class, 'store'])->name('store');
+    
+    Route::get('/{id}', [StudentController::class, 'show'])->name('show');
+    
+    Route::get('/{id}/edit', [StudentController::class, 'edit'])->name('edit');
+    
+    Route::put('/{id}', [StudentController::class, 'update'])->name('update');
+    
+    Route::delete('/{id}', [StudentController::class, 'destroy'])->name('destroy');
 });
+
+
+Route::name('classes')->prefix('classes')->group(function () {
+    
+    Route::get('/', IndexController::class)->name('index');
+    
+    Route::get('/create', CreateController::class)->name('create');
+    
+    Route::post('/', StoreController::class)->name('store');
+    
+    Route::get('/{id}', ShowController::class)->name('show');
+    
+    Route::get('/{id}/edit', EditController::class)->name('edit');
+    
+    Route::put('/{id}', UpdateController::class)->name('update');
+    
+    Route::delete('/{id}', DestroyController::class)->name('destroy');
+});
+
+
+Route::resource('majors', MajorController::class);
