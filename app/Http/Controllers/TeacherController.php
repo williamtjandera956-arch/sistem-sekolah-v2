@@ -6,38 +6,76 @@ use Illuminate\Http\Request;
 
 class TeacherController extends Controller
 {
-
     public function index()
     {
-        return "Menampilkan halaman daftar teacher";
-    }
+        $title = "Sistem Sekolah - Daftar Guru";
+        $teachers = [
+            [
+                'id' => 1,
+                'nip' => '198501012024',
+                'name' => 'Budi Santoso',
+                'gender' => 'Laki-Laki',
+                'subject' => 'Akuntansi Dasar',
+                'phone' => '081234560001',
+                'status' => 'Aktif',
+            ],
+            [
+                'id' => 2,
+                'nip' => '198703152024',
+                'name' => 'Siti Aminah',
+                'gender' => 'Perempuan',
+                'subject' => 'Jaringan Komputer',
+                'phone' => '081234560002',
+                'status' => 'Aktif',
+            ]
+        ];
 
-    public function create()
-    {
-        return "Menampilkan halaman tambah teacher";
-    }
-    public function store(Request $request)
-    {
-        return "Melakukan penambahan data teacher";
+
+        return view('teachers.index', [
+            'title' => $title,
+            'teacher' => $teachers
+        ]);
     }
 
     public function show(string $id)
     {
-        return "Menampilkan teacher dengan ID: {$id}";
+        $title = "Sistem Sekolah - Detail Guru";
+        
+        return view('teachers.show', [
+            'title' => $title,
+        ]);
+    }
+
+    public function create()
+    {
+        $title = "Sistem Sekolah - Edit Guru";
+        
+        return view('teachers.create', [
+            'title' => $title,
+        ]);
     }
 
     public function edit(string $id)
     {
-        return "Menampilkan halaman edit teacher dengan ID: {$id}";
+        $title = "Sistem Sekolah - Edit Guru";
+
+        return view('teachers.edit', [
+            'title' => $title,
+        ]);
     }
 
-    public function update(Request $request, string $id)
+    public function store()
     {
-        return "Melakukan perubahan data teacher dengan ID: {$id}";
+        return "Menambah data guru baru";
+    }
+
+    public function update(string $id)
+    {
+        return "Mengubah data guru dengan ID: {$id}";
     }
 
     public function destroy(string $id)
     {
-        return "Menghapus data teacher dengan ID: {$id}";
+        return "Menghapus data guru dengan ID: {$id}";
     }
 }

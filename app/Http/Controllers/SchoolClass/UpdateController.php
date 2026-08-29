@@ -7,8 +7,11 @@ use Illuminate\Http\Request;
 
 class UpdateController extends Controller
 {
-    public function __invoke(Request $request, string $id)
+    /**
+     * Handle the incoming request.
+     */
+    public function __invoke(Request $request, string $id   )
     {
-        return "Melakukan perubahan data class dengan ID: {$id}";
+        return "Mengubah data kelas dengan ID: $id";
     }
 }
